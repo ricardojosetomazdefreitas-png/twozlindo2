@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twoz é Legal?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            font-family: 'Arial Black', 'Segoe UI', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.5s;
+        }
+        
+        /* PÁGINA DA PERGUNTA */
+        .pagina-pergunta {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+        
+        .pergunta {
+            color: #FFD700;
+            font-size: 5rem;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            animation: brilho 2s infinite alternate;
+        }
+        
+        @keyframes brilho {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.7); }
+        }
+        
+        .botoes {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .botao {
+            padding: 30px 80px;
+            font-size: 2.5rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 900;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            background-color: #FFD700;
+            color: #000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            min-width: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .botao:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+            background-color: #FFC800;
+        }
+        
+        .botao:active {
+            transform: scale(1.1);
+        }
+        
+        /* PÁGINAS DE CONTEÚDO */
+        .pagina-conteudo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #000;
+        }
+        
+        .video-container {
+            width: 95%;
+            max-width: 1200px;
+            height: 80vh;
+            margin-top: 20px;
+            border: 5px solid #FFD700;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+        
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* BOTÃO VOLTAR */
+        .botao-voltar {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            padding: 15px 30px;
+            background-color: #FFD700;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.7);
+            transition: all 0.3s;
+        }
+        
+        .botao-voltar:hover {
+            background-color: #FFC800;
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 255, 0, 1);
+        }
+        
+        /* TÍTULO NAS PÁGINAS */
+        .titulo-conteudo {
+            color: #FFD700;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+        
+        /* ANIMAÇÕES */
+        .escondido {
+            display: none !important;
+        }
+        
+        .visivel {
+            display: flex !important;
+        }
+        
+        .saindo {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+        
+        /* LOADING */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-size: 3rem;
+            color: #FFD700;
+        }
+        
+        .carregando-texto {
+            animation: piscar 1.2s infinite;
+        }
+        
+        @keyframes piscar {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px #FFD700; }
+            50% { opacity: 0.3; text-shadow: 0 0 5px #FFD700; }
+        }
+        
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .pergunta {
+                font-size: 3rem;
+                margin-bottom: 50px;
+                letter-spacing: 4px;
+            }
+            
+            .botao {
+                padding: 25px 60px;
+                font-size: 2rem;
+                min-width: 200px;
+            }
+            
+            .botoes {
+                gap: 30px;
+            }
+            
+            .titulo-conteudo {
+                font-size: 2rem;
+                margin-top: 50px;
+            }
+            
+            .video-container {
+                height: 60vh;
+                width: 95%;
+                margin-top: 10px;
+            }
+            
+            .botao-voltar {
+                top: 20px;
+                left: 20px;
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pergunta {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .botao {
+                padding: 20px 40px;
+                font-size: 1.6rem;
+                min-width: 170px;
+            }
+            
+            .botoes {
+                gap: 20px;
+            }
+            
+            .titulo-conteudo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TELA DE CARREGAMENTO -->
+    <div class="loading" id="loading">
+        <div class="carregando-texto">TWOZ É LEGAL?</div>
+    </div>
+    
+    <!-- PÁGINA PRINCIPAL COM PERGUNTA -->
+    <div class="pagina-pergunta visivel" id="paginaPergunta">
+        <h1 class="pergunta">twoz é legal?</h1>
+        
+        <div class="botoes">
+            <button class="botao" onclick="escolher('sim')">SIM</button>
+            <button class="botao" onclick="escolher('nao')">NÃO</button>
+        </div>
+    </div>
+    
+    <!-- PÁGINA DO VÍDEO 1 (SIM) -->
+    <div class="pagina-conteudo escondido" id="paginaVideo1">
+        <button class="botao-voltar" onclick="voltar()">← VOLTAR</button>
+        <h2 class="titulo-conteudo">Machild</h2>
+        <div class="video-container">
+            <!-- VÍDEO 1: Machild -->
+            <iframe 
+                id="video1"
+                src="https://www.youtube.com/embed/aSugSGCC12I?autoplay=1&controls=1&modestbranding=1&rel=0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    
+    <!-- PÁGINA DO VÍDEO 2 (NÃO) -->
+    <div class="pagina-conteudo escondido" id="paginaVideo2">
+        <button class="botao-voltar" onclick="voltar()">← VOLTAR</button>
+        <div class="video-container">
+            <!-- VÍDEO 2: Segundo vídeo -->
+            <iframe 
+                id="video2"
+                src="https://www.youtube.com/embed/ADDbOe2mQMU?autoplay=1&controls=1&modestbranding=1&rel=0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis para controle
+        let videoAtual = null;
+        
+        // Remove tela de loading após carregamento
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+        }, 1500);
+        
+        function escolher(opcao) {
+            const paginaPergunta = document.getElementById('paginaPergunta');
+            const paginaVideo1 = document.getElementById('paginaVideo1');
+            const paginaVideo2 = document.getElementById('paginaVideo2');
+            
+            // Para qualquer áudio que esteja tocando
+            pararTodosOsVideos();
+            
+            // Animação de saída
+            paginaPergunta.classList.add('saindo');
+            
+            setTimeout(() => {
+                paginaPergunta.classList.remove('visivel');
+                paginaPergunta.classList.add('escondido');
+                paginaPergunta.classList.remove('saindo');
+                
+                if (opcao === 'sim') {
+                    paginaVideo1.classList.remove('escondido');
+                    paginaVideo1.classList.add('visivel');
+                    videoAtual = 'video1';
+                } else {
+                    paginaVideo2.classList.remove('escondido');
+                    paginaVideo2.classList.add('visivel');
+                    videoAtual = 'video2';
+                }
+            }, 500);
+        }
+        
+        function voltar() {
+            const paginaVideo1 = document.getElementById('paginaVideo1');
+            const paginaVideo2 = document.getElementById('paginaVideo2');
+            const paginaPergunta = document.getElementById('paginaPergunta');
+            
+            // PARA COMPLETAMENTE o áudio dos vídeos
+            pararTodosOsVideos();
+            
+            // Esconde páginas de vídeos
+            paginaVideo1.classList.remove('visivel');
+            paginaVideo1.classList.add('escondido');
+            
+            paginaVideo2.classList.remove('visivel');
+            paginaVideo2.classList.add('escondido');
+            
+            // Mostra página de pergunta
+            paginaPergunta.classList.remove('escondido');
+            paginaPergunta.classList.add('visivel');
+            
+            // Reseta o vídeo atual
+            videoAtual = null;
+        }
+        
+        function pararTodosOsVideos() {
+            // Método 1: Trocar o src dos iframes (para completamente)
+            const video1 = document.getElementById('video1');
+            const video2 = document.getElementById('video2');
+            
+            if (video1) {
+                // Salva o src atual
+                const src1 = video1.src;
+                // Troca para uma URL sem vídeo
+                video1.src = '';
+                // Restaura depois de um tempo (para permitir reload)
+                setTimeout(() => {
+                    video1.src = src1.replace('autoplay=1', 'autoplay=0');
+                }, 100);
+            }
+            
+            if (video2) {
+                const src2 = video2.src;
+                video2.src = '';
+                setTimeout(() => {
+                    video2.src = src2.replace('autoplay=1', 'autoplay=0');
+                }, 100);
+            }
+            
+            // Método 2: Enviar comandos de pause via postMessage
+            setTimeout(() => {
+                try {
+                    video1.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                    video2.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                } catch(e) {
+                    // Ignora erros de cross-origin
+                }
+            }, 200);
+        }
+        
+        // Para o áudio quando a página perder foco (usuário trocar de aba)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                pararTodosOsVideos();
+            }
+        });
+        
+        // Para o áudio quando a janela for fechada
+        window.addEventListener('beforeunload', function() {
+            pararTodosOsVideos();
+        });
+        
+        // Efeito de digitação na pergunta
+        window.onload = function() {
+            const pergunta = document.querySelector('.pergunta');
+            const textoOriginal = pergunta.textContent;
+            pergunta.textContent = '';
+            
+            let i = 0;
+            const digitar = () => {
+                if (i < textoOriginal.length) {
+                    pergunta.textContent += textoOriginal.charAt(i);
+                    i++;
+                    setTimeout(digitar, 100);
+                }
+            };
+            
+            // Inicia efeito de digitação após loading
+            setTimeout(digitar, 1600);
+        };
+    </script>
+</body>
+</html>
